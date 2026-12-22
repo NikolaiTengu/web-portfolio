@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "redirects": [{ "source": "/about-me", "destination": "/#about", "permanent": false }]
+}
