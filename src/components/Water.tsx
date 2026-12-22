@@ -13,7 +13,8 @@ uniform float split;
 
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){
-  vec2 i = floor(p), f = fract(p);
+  // Not fract(p): the GPU can round it differently from floor(p), which leaves stray lines
+  vec2 i = floor(p), f = p - i;
   f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1,0)), f.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), f.x), f.y);
 }
@@ -42,9 +43,9 @@ void main(){
   if (split > .5) {
     float wave;
     if (aspect > 1.) {
-      wave = .47 + .05 * sin(depth * 4. + time * .25) + (fbm(vec2(depth * 4., time * .12)) - .5) * .13 - uv.x;
+      wave = .56 + .05 * sin(depth * 4. + time * .25) + (fbm(vec2(depth * 4., time * .12)) - .5) * .13 - uv.x;
     } else {
-      wave = depth - .55 - .02 * sin(uv.x * 6. + time * .5) - (fbm(vec2(uv.x * 3., time * .15)) - .5) * .08;
+      wave = depth - .51 - .02 * sin(uv.x * 6. + time * .5) - (fbm(vec2(uv.x * 3., time * .15)) - .5) * .08;
     }
     float aa = 1.5 / min(size.x, size.y);
     col = mix(col, vec3(.1,.77,.98), smoothstep(-.016 - aa, -.016 + aa, wave));

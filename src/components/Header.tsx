@@ -28,7 +28,7 @@ export function Header() {
         state === 'shown' && 'bg-white',
       )}
     >
-      <a href="#top" className={cn('font-heading text-3xl leading-none transition-opacity', state === 'top' && 'portrait:invisible portrait:opacity-0')}>
+      <a href="#top" className="font-heading text-3xl leading-none">
         Marlowe Ian
       </a>
       <nav aria-label="Main" className="hidden gap-8 text-lg font-bold md:flex">

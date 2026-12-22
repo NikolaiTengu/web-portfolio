@@ -104,9 +104,6 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
   body {
     @apply text-base antialiased;
     overflow-x: clip;
@@ -123,10 +120,8 @@
     outline: 3px solid #ff3b57;
     outline-offset: 3px;
   }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+  section[tabindex='-1'] {
+    outline: none;
   }
 }
 
