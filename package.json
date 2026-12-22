@@ -10,8 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/urbanist": "^5.3.1",
-    "@fontsource/bellefair": "^5.3.1",
+    "@fontsource-variable/host-grotesk": "^5.3.1",
     "@gsap/react": "^2.1.2",
     "@tailwindcss/vite": "^4.3.5",
     "class-variance-authority": "^0.7.1",

@@ -3,22 +3,19 @@ import { skills, stats } from '@/data'
 
 export function Skills() {
   return (
-    <section id="skills" className="overflow-clip bg-white py-20 md:py-32">
-      <h2 className="gutter font-heading text-5xl leading-none md:text-7xl">Skills</h2>
+    <section id="skills" className="gutter py-20 md:py-32">
+      <h2 className="display">Skills</h2>
 
-      <Tabs defaultValue={skills[0].name} orientation="vertical" className="mt-10 flex-col gap-0 md:flex-row md:items-stretch">
-        <TabsList variant="line" className="gutter w-full shrink-0 items-start justify-center gap-0! md:w-1/2 md:pr-0">
+      <Tabs defaultValue={skills[0].name} orientation="vertical" className="mt-12 flex-col gap-8 md:flex-row md:items-stretch md:gap-14">
+        <TabsList variant="line" className="w-full shrink-0 items-stretch justify-start gap-0! p-0 md:w-[38%]">
           {skills.map((skill) => (
             <TabsTrigger
               key={skill.name}
               value={skill.name}
-              className="group/skill relative isolate h-auto w-fit! flex-none px-0 py-0 text-[clamp(3.5rem,9.500vw,9rem)] leading-[0.9] font-black tracking-[-0.05em] text-mist transition-[color,translate] duration-300 after:hidden hover:text-surface data-active:translate-x-6 data-active:text-ocean md:data-active:translate-x-12"
+              className="h-auto flex-none justify-between! rounded-none border-0 border-b border-ink/12 px-0 py-4 font-heading text-3xl text-ink/45 after:hidden hover:text-ink data-active:text-ocean md:py-6 md:text-5xl"
             >
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-[22%] -left-6 w-0 bg-signal transition-[width] duration-300 [clip-path:polygon(0_0,100%_50%,0_100%)] group-data-[state=active]/skill:w-5 md:-left-12 md:group-data-[state=active]/skill:w-10"
-              />
               {skill.name}
+              <span className="text-lg tracking-normal tabular-nums md:text-xl">{skill.level}%</span>
             </TabsTrigger>
           ))}
         </TabsList>
@@ -27,30 +24,29 @@ export function Skills() {
           <TabsContent
             key={skill.name}
             value={skill.name}
-            className="ocean mt-10 min-h-120 animate-in px-8 py-12 text-white duration-400 fade-in-0 slide-in-from-right-16 md:mt-0 md:py-16 md:pr-[5vw] md:pl-[11vw] md:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]"
+            className="flex min-h-88 animate-in flex-col justify-between gap-12 rounded-3xl bg-mist p-7 duration-300 fade-in-0 md:p-12"
           >
-            <p className="flex items-baseline gap-3 md:justify-end">
-              <span className="font-heading text-8xl leading-none md:text-9xl">{skill.level}</span>
-              <span className="text-lg font-semibold">out of 100</span>
-            </p>
-            <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-1 text-3xl leading-tight font-bold md:text-4xl">
+            <ul className="flex flex-wrap gap-x-[0.8em] font-heading text-3xl leading-[1.35] md:text-[clamp(2rem,3.600vw,3.500rem)]">
               {skill.items.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
+            <div aria-hidden="true" className="h-3 rounded-full bg-white">
+              <div className="h-full rounded-full bg-linear-to-r from-ocean to-surface" style={{ width: `${skill.level}%` }} />
+            </div>
           </TabsContent>
         ))}
       </Tabs>
 
-      <dl className="gutter mt-20 grid gap-x-12 gap-y-6 md:grid-cols-2">
+      <dl className="mt-16 grid gap-x-12 gap-y-7 md:mt-24 md:grid-cols-2">
         {stats.map((stat) => (
           <div key={stat.name}>
-            <div className="flex items-baseline justify-between">
-              <dt className="text-xl font-bold">{stat.name}</dt>
-              <dd className="font-heading text-4xl leading-none">{stat.value}</dd>
+            <div className="flex items-baseline justify-between text-xl font-medium">
+              <dt>{stat.name}</dt>
+              <dd className="tabular-nums">{stat.value}</dd>
             </div>
-            <div aria-hidden="true" className="mt-2 h-3 -skew-x-[30deg] bg-mist">
-              <div className="h-full bg-ocean" style={{ width: `${stat.value}%` }} />
+            <div aria-hidden="true" className="mt-3 h-1.5 rounded-full bg-mist">
+              <div className="h-full rounded-full bg-ocean" style={{ width: `${stat.value}%` }} />
             </div>
           </div>
         ))}

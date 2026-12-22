@@ -5,14 +5,14 @@ import { projects, type Project } from '@/data'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
-const INTRO_COLOR = '#4f9fe6'
+const INTRO_COLOR = '#2f6bf0'
 
 function ProjectCard({ project, active, onFocus }: { project: Project; active: boolean; onFocus: () => void }) {
   return (
     <article data-card className="shrink-0 md:w-[min(62vw,105svh)]">
       <Dialog>
         <DialogTrigger onFocus={onFocus} className="group block w-full text-left">
-          <span className="relative block aspect-[16/10] overflow-hidden bg-white">
+          <span className="relative block aspect-[16/10] overflow-hidden rounded-3xl bg-white">
             <img
               src={project.image}
               alt={`${project.name} website`}
@@ -22,20 +22,20 @@ function ProjectCard({ project, active, onFocus }: { project: Project; active: b
               className={cn('size-full object-cover object-top transition-[filter,opacity] duration-500', !active && 'opacity-45 grayscale')}
             />
           </span>
-          <span className="mt-4 flex items-center gap-4 font-heading text-4xl leading-none md:text-6xl">
+          <span className="mt-4 flex items-center gap-3 font-heading text-3xl leading-none md:text-5xl">
             {project.name}
-            <ArrowRightIcon className="size-8 transition-transform group-hover:translate-x-3 md:size-11" strokeWidth={1.25} />
+            <ArrowRightIcon className="size-8 transition-transform group-hover:translate-x-3 md:size-10" strokeWidth={1.75} />
           </span>
         </DialogTrigger>
-        <DialogContent className="max-h-[92svh] gap-0 overflow-y-auto p-0 text-base sm:max-w-5xl [&>[data-slot=dialog-close]]:size-11 [&>[data-slot=dialog-close]]:bg-white">
+        <DialogContent className="max-h-[92svh] gap-0 overflow-y-auto rounded-3xl p-0 text-base sm:max-w-5xl [&>[data-slot=dialog-close]]:size-11 [&>[data-slot=dialog-close]]:rounded-full [&>[data-slot=dialog-close]]:bg-white">
           <img src={project.image} alt="" className="w-full" />
           <div className="grid gap-6 p-6 md:grid-cols-[1.4fr_1fr] md:p-10" style={{ background: project.color }}>
             <div>
-              <DialogTitle className="text-5xl leading-none md:text-6xl">{project.name}</DialogTitle>
+              <DialogTitle className="text-4xl leading-none md:text-5xl">{project.name}</DialogTitle>
               <DialogDescription className="mt-4 text-lg leading-relaxed text-ink">{project.summary}</DialogDescription>
             </div>
             <div className="leading-relaxed">
-              <p className="font-bold">{project.credit}</p>
+              <p className="font-semibold">{project.credit}</p>
               <ul className="mt-3">
                 {project.stack.map((tool) => (
                   <li key={tool} className="border-t border-ink/25 py-1.5">{tool}</li>
@@ -121,8 +121,8 @@ export function Projects() {
         className="gutter relative flex flex-col gap-16 py-20 md:h-svh md:w-max md:flex-row md:items-center md:gap-[12vw] md:py-0 md:pr-[19vw] motion-reduce:md:h-auto motion-reduce:md:w-auto motion-reduce:md:flex-col motion-reduce:md:py-24"
       >
         <div className={cn('shrink-0 transition-colors duration-700 md:w-[62vw]', active < 0 ? 'text-white' : 'text-ink')}>
-          <h2 className="display md:text-[clamp(6rem,17vw,17rem)]">Projects</h2>
-          <p className="mt-10 max-w-md text-xl md:mt-16 leading-snug font-semibold">
+          <h2 className="display md:text-[clamp(6rem,14vw,14rem)]">Projects</h2>
+          <p className="mt-10 max-w-md text-xl md:mt-16 leading-snug font-medium">
             A café, a rice kitchen and a diagnostic lab. One solo, two built with friends.
           </p>
         </div>

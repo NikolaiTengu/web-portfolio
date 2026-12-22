@@ -12,8 +12,9 @@ export function Header() {
     let last = window.scrollY
     const onScroll = () => {
       const y = window.scrollY
-      if (y < 80) setState('top')
-      else if (Math.abs(y - last) > 4) setState(y < last ? 'shown' : 'hidden')
+      // Small steps add up, so slow scrolling still counts
+      if (y >= 80 && Math.abs(y - last) <= 4) return
+      setState(y < 80 ? 'top' : y < last ? 'shown' : 'hidden')
       last = y
     }
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -23,17 +24,18 @@ export function Header() {
   return (
     <header
       className={cn(
-        'gutter fixed inset-x-0 top-0 z-40 flex items-center justify-between py-4 transition-[translate,background-color] duration-300 focus-within:translate-y-0',
+        'fixed inset-x-0 top-0 z-40 flex items-center justify-between px-[clamp(1.75rem,5vw,5rem)] py-4 transition-[translate,background-color,padding] duration-300 focus-within:translate-y-0',
+        state === 'top' && 'pt-7 md:pt-9 [@media(max-height:500px)]:pt-6',
         state === 'hidden' && '-translate-y-full',
-        state === 'shown' && 'bg-white',
+        state === 'shown' && 'bg-white/90 backdrop-blur-lg',
       )}
     >
-      <a href="#top" className="font-heading text-3xl leading-none">
+      <a href="#top" className="font-heading text-2xl leading-none">
         Marlowe Ian
       </a>
-      <nav aria-label="Main" className="hidden gap-8 text-lg font-bold md:flex">
+      <nav aria-label="Main" className="hidden gap-8 font-medium md:flex">
         {nav.map((item) => (
-          <a key={item.id} href={`#${item.id}`} className="underline-offset-8 hover:underline hover:decoration-signal hover:decoration-3">
+          <a key={item.id} href={`#${item.id}`} className="underline-offset-8 hover:underline hover:decoration-2">
             {item.label}
           </a>
         ))}

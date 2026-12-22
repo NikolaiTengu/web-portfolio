@@ -9,7 +9,6 @@ precision highp float;
 uniform vec2 size;
 uniform vec2 pointer;
 uniform float time;
-uniform float split;
 
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){
@@ -39,22 +38,10 @@ void main(){
   float cut = mix(.47, 1., smoothstep(0., .5, depth));
   col = mix(col, mix(vec3(.45,1.,1.), vec3(.12,.7,1.), smoothstep(0., .4, depth)), smoothstep(cut, cut + .012, light) * .8);
 
-  // White half of the hero: left on wide screens, bottom on tall ones
-  if (split > .5) {
-    float wave;
-    if (aspect > 1.) {
-      wave = .56 + .05 * sin(depth * 4. + time * .25) + (fbm(vec2(depth * 4., time * .12)) - .5) * .13 - uv.x;
-    } else {
-      wave = depth - .51 - .02 * sin(uv.x * 6. + time * .5) - (fbm(vec2(uv.x * 3., time * .15)) - .5) * .08;
-    }
-    float aa = 1.5 / min(size.x, size.y);
-    col = mix(col, vec3(.1,.77,.98), smoothstep(-.016 - aa, -.016 + aa, wave));
-    col = mix(col, vec3(1.), smoothstep(-aa, aa, wave));
-  }
   gl_FragColor = vec4(col, 1.);
 }`
 
-export function Water({ split = false, className }: { split?: boolean; className?: string }) {
+export function Water({ className }: { className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -80,7 +67,6 @@ export function Water({ split = false, className }: { split?: boolean; className
 
     const at = (name: string) => gl.getUniformLocation(program, name)
     const uniforms = { size: at('size'), pointer: at('pointer'), time: at('time') }
-    gl.uniform1f(at('split'), split ? 1 : 0)
 
     const still = reducedMotion()
     const target = { x: 0.8, y: 0.2 }
@@ -129,7 +115,7 @@ export function Water({ split = false, className }: { split?: boolean; className
       visible.disconnect()
       window.removeEventListener('pointermove', move)
     }
-  }, [split])
+  }, [])
 
   return <canvas ref={ref} aria-hidden="true" className={cn('ocean absolute inset-0 size-full', className)} />
 }
